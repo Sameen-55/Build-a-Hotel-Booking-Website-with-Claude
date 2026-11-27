@@ -1,0 +1,33 @@
+# Staywise – Hotel Booking (React + Supabase)
+
+A responsive, Booking.com-style hotel booking site. See `CLAUDE.md` for architecture and rules.
+
+## Setup
+
+1. **Create a Supabase project** at https://supabase.com.
+2. In the dashboard open **SQL Editor**, paste all of `supabase/schema.sql`, and run it.
+   This creates the tables, constraints, security policies, booking functions and 12 sample hotels.
+3. Copy the env file and fill in **Project Settings → API**:
+   ```bash
+   cp .env.example .env
+   ```
+   Use the **Project URL** and the **anon public** key. Never use the `service_role` key.
+4. Install and run:
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+## Scripts
+
+| Command | Purpose |
+|---------|---------|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm run lint` | ESLint |
+| `npm test` | Unit tests (validation) |
+
+## Manual test checklist
+
+See Section 12 of `CLAUDE.md`. Quick path: search "Paris", pick dates and 2 guests → open a hotel → book → confirm the
+booking appears in Supabase (`bookings` + `users` tables) and on the confirmation page.
